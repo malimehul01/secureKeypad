@@ -221,27 +221,30 @@ fun PinScreen(
                             Toast.makeText(context, "Please Enter a 4-digit PIN", Toast.LENGTH_SHORT).show()
                         } else {
                             scope.launch {
-                                isVerifying=true
-                                if (pinManager.verifyPin(finalPin)) {
-                                    onNextClick()
-                                } else {
-                                    incorrectAttempts++
-                                    SharedPrefs.setIncorrectAttempts(context, incorrectAttempts)
-                                    finalPin = ""
-                                    if (incorrectAttempts >= 3) {
-                                        val lockoutEndTime = System.currentTimeMillis() + 30_000L
-                                        SharedPrefs.saveLockoutEndTime(context, lockoutEndTime)
-                                        remainingSeconds = 30
-                                        isTimerRunning = true
+                                isVerifying = true
+                                try {
+                                    if (pinManager.verifyPin(finalPin)) {
+                                        onNextClick()
                                     } else {
-                                        Toast.makeText(
-                                            context,
-                                            "Incorrect PIN. Attempts left: ${3 - incorrectAttempts}",
-                                            Toast.LENGTH_SHORT
-                                        ).show()
+                                        incorrectAttempts++
+                                        SharedPrefs.setIncorrectAttempts(context, incorrectAttempts)
+                                        finalPin = ""
+                                        if (incorrectAttempts >= 3) {
+                                            val lockoutEndTime = System.currentTimeMillis() + 30_000L
+                                            SharedPrefs.saveLockoutEndTime(context, lockoutEndTime)
+                                            remainingSeconds = 30
+                                            isTimerRunning = true
+                                        } else {
+                                            Toast.makeText(
+                                                context,
+                                                "Incorrect PIN. Attempts left: ${3 - incorrectAttempts}",
+                                                Toast.LENGTH_SHORT
+                                            ).show()
+                                        }
                                     }
+                                } finally {
+                                    isVerifying = false
                                 }
-                                isVerifying=false
                             }
                         }
                     }

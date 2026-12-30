@@ -140,17 +140,20 @@ fun ConfirmPinScreen(
                         if (confirmPin.length != 4) {
                             Toast.makeText(context, "Please Enter a 4-digit PIN", Toast.LENGTH_SHORT).show()
                         } else {
-                            isConfirming=true
                             val createPin = viewModel.createPin.value
                             if (confirmPin == createPin) {
+                                isConfirming = true
                                 scope.launch {
-                                    pinManager.savePin(confirmPin)
-                                    isConfirming=false
-                                    onNextClick()
+                                    try {
+                                        pinManager.savePin(confirmPin)
+                                        onNextClick()
+                                    } finally {
+                                        isConfirming = false
+                                    }
                                 }
-
                             } else {
                                 confirmPin = ""
+                                isConfirming = false
                                 Toast.makeText(context, "PINs do not match. Please try again.", Toast.LENGTH_SHORT).show()
                             }
                         }
