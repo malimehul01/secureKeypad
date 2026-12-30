@@ -131,13 +131,13 @@ securekeypad/
 
 1. **Clone the repository**:
    ```bash
-   git clone https://github.com/malimehul01/securekeypad2.git
-   cd securekeypad2
+   git clone https://github.com/your-username/securekeypad.git
+   cd securekeypad
    ```
 
 2. **Open in Android Studio**:
    - Open Android Studio and select `Open an existing project`.
-   - Select the `securekeypad2` root folder.
+   - Select the `securekeypad` root folder.
 
 3. **Build the Project**:
    ```bash
@@ -155,7 +155,7 @@ securekeypad/
 
 ## 📄 License
 
-This project is open-source and available under the [MIT License](https://opensource.org/licenses/MIT).
+This project is open-source and available under the [MIT License](LICENSE).
 
 ---
-Made with ❤️ by [Mehul](https://github.com/malimehul01)
+Made with ❤️ by [Mehul](https://github.com/)
