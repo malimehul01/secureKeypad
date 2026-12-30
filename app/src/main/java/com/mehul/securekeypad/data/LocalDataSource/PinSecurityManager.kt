@@ -2,7 +2,6 @@ package com.mehul.securekeypad.data.LocalDataSource
 
 import android.content.Context
 import android.util.Base64
-import android.util.Log
 import androidx.core.content.edit
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
@@ -62,7 +61,6 @@ class PinSecurityManager (context: Context){
 
             val saltString = Base64.encodeToString(salt, Base64.NO_WRAP)
             val hashString = Base64.encodeToString(hash, Base64.NO_WRAP)
-             Log.d("hash",hashString)
             prefs.edit {
                 putString(SALTKEY, saltString)
                 putString(HASHKEY, hashString)
