@@ -224,7 +224,10 @@ fun PinScreen(
                                 isVerifying = true
                                 try {
                                     if (pinManager.verifyPin(finalPin)) {
+                                        incorrectAttempts=0
+                                        SharedPrefs.setIncorrectAttempts(context,incorrectAttempts)
                                         onNextClick()
+
                                     } else {
                                         incorrectAttempts++
                                         SharedPrefs.setIncorrectAttempts(context, incorrectAttempts)
